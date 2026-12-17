@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import simpleGit from "simple-git";
+import { simpleGit } from "simple-git";
 
 export function registerGitHandlers(): void {
   ipcMain.handle("git:status", async (_e, cwd: string) => {

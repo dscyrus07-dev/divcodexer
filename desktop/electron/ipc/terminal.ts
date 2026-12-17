@@ -63,7 +63,11 @@ export function registerTerminalHandlers(): void {
   ipcMain.on(
     "terminal:resize",
     (_e, payload: { id: string; cols: number; rows: number }) => {
-      sessions.get(payload.id)?.pty.resize(payload.cols, payload.rows);
+      const clamp = (n: number, max: number) =>
+        Number.isFinite(n) ? Math.min(Math.max(Math.floor(n), 1), max) : 1;
+      sessions
+        .get(payload.id)
+        ?.pty.resize(clamp(payload.cols, 500), clamp(payload.rows, 200));
     }
   );
 

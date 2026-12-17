@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant R as Renderer (xterm.js)
+    participant P as preload bridge
+    participant M as ipc/terminal.ts
+    participant PTY as node-pty
+
+    R->>P: terminalCreate({cols, rows, cwd})
+    P->>M: invoke "terminal:create"
+    M->>PTY: spawn(shell, {cols,rows,cwd})
+    PTY-->>M: IPty
+    M-->>R: {id, title, pid}
+
+    loop data
+        PTY->>M: onData(chunk)
+        M->>P: send "terminal:data" (id, chunk)
+        P->>R: onTerminalData → xterm.write
+        R->>P: terminalInput(id, keys)
+        P->>M: send "terminal:input" → pty.write
+    end
+
+    R->>P: terminalResize({id,cols,rows})
+    P->>M: send "terminal:resize" (clamped 1..500/1..200)
+    M->>PTY: resize
+
+    PTY->>M: onExit(code)
+    M->>P: send "terminal:exit" → renderer closes tab
+    M->>M: sessions.delete(id)

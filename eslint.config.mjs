@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Electron desktop build outputs (has its own eslint config):
+    "desktop/dist/**",
+    "desktop/dist-electron/**",
+    "desktop/release/**",
   ]),
 ]);
 

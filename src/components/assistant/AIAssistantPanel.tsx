@@ -65,16 +65,17 @@ function MessageBubble({ message }: { message: Message }) {
             : "glass border border-border text-foreground"
         )}
       >
-        {message.content.split("\n").map((line, i) => {
-          const bold = line.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-          return (
-            <p
-              key={i}
-              className={i > 0 ? "mt-1" : ""}
-              dangerouslySetInnerHTML={{ __html: bold }}
-            />
-          );
-        })}
+        {message.content.split("\n").map((line, i) => (
+          <p key={i} className={i > 0 ? "mt-1" : ""}>
+            {line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
+              part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
+                <strong key={j}>{part.slice(2, -2)}</strong>
+              ) : (
+                part
+              )
+            )}
+          </p>
+        ))}
       </div>
     </div>
   );

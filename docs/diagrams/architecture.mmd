@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph Repo
+        subgraph Web["src/ — Next.js 16 prototype (mock data)"]
+            W1[IDELayout → sidebar panels<br/>dashboard, AI panel<br/>zustand workspace store]
+        end
+
+        subgraph Desktop["desktop/ — Electron app (real integrations)"]
+            subgraph Main["Main process (electron/)"]
+                M1[main.ts<br/>BrowserWindow + scheme allowlist]
+                IPC[ipc/: window · fs · git<br/>terminal · store]
+                M1 --> IPC
+            end
+            subgraph Renderer["Renderer (desktop/src/)"]
+                R1[React + Vite<br/>features: explorer · editor · git<br/>terminal · palette · assistant]
+                R2[services/ → window.electronAPI]
+                R3[zustand: editor · workspace · ui]
+                R1 --> R2
+                R1 --> R3
+            end
+            P[preload.ts<br/>contextBridge] --- Main
+            R2 <-->|ipcRenderer.invoke/send<br/>webContents.send| P
+        end
+    end
+
+    IPC --> OS[(filesystem · git<br/>node-pty shells · userData store)]

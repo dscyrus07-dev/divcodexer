@@ -32,7 +32,9 @@ function createWindow(): BrowserWindow {
   win.once("ready-to-show", () => win.show());
 
   win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    if (/^(https?|mailto):/i.test(url)) {
+      shell.openExternal(url);
+    }
     return { action: "deny" };
   });
 

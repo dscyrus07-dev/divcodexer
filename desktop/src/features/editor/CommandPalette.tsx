@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Fuse from "fuse.js";
 import type { CommandPaletteItem } from "@/types";
 
@@ -12,23 +12,29 @@ export function CommandPalette({ items, onClose }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const fuse = new Fuse(items, {
-    keys: ["label", "description", "category"],
-    threshold: 0.4,
-    minMatchCharLength: 1,
-  });
+  const fuse = useMemo(
+    () =>
+      new Fuse(items, {
+        keys: ["label", "description", "category"],
+        threshold: 0.4,
+        minMatchCharLength: 1,
+      }),
+    [items]
+  );
 
   const results = query
     ? fuse.search(query).map((r) => r.item)
     : items.slice(0, 20);
 
+  const [prevQuery, setPrevQuery] = useState(query);
+  if (prevQuery !== query) {
+    setPrevQuery(query);
+    setSelectedIndex(0);
+  }
+
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
-
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {

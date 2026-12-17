@@ -25,6 +25,9 @@ export function registerStoreHandlers(): void {
   });
 
   ipcMain.handle("store:set", (_e, key: string, value: unknown) => {
+    if (key === "__proto__" || key === "constructor" || key === "prototype") {
+      return;
+    }
     const store = readStore();
     store[key] = value;
     writeStore(store);

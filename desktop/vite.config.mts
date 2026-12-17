@@ -8,7 +8,7 @@ export default defineConfig({
   base: "./",
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@": resolve(import.meta.dirname, "src"),
     },
   },
   build: {
@@ -18,10 +18,12 @@ export default defineConfig({
     rollupOptions: {
       external: ["electron"],
       output: {
-        manualChunks: {
-          "monaco-editor": ["monaco-editor", "@monaco-editor/react"],
-          "xterm": ["@xterm/xterm", "@xterm/addon-fit", "@xterm/addon-web-links"],
-          "vendor": ["react", "react-dom", "zustand", "fuse.js"],
+        codeSplitting: {
+          groups: [
+            { name: "monaco-editor", test: /monaco-editor/ },
+            { name: "xterm", test: /@xterm/ },
+            { name: "vendor", test: /node_modules.*(react|zustand|fuse\.js)/ },
+          ],
         },
       },
     },

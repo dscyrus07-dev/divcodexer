@@ -35,8 +35,8 @@ A modern, AI-powered code editor inspired by Cursor, Windsurf, and VS Code. Buil
 ### Installation
 
 ```bash
-git clone https://github.com/divyanshu-iitian/DivCodexer-An-open-source-IDE-.git
-cd DivCodexer-An-open-source-IDE-
+git clone https://github.com/dscyrus07-dev/divcodexer.git
+cd divcodexer
 npm install
 ```
 
@@ -116,6 +116,38 @@ The IDE opens on a Welcome Dashboard with:
 - **Recent Files** — 4 recently edited files with language badges
 - **AI Assistant** — always-visible right panel with chat, suggestions, and model picker
 
+## Desktop App (Electron)
+
+The repository also contains `desktop/` — an Electron + Vite + React desktop
+IDE with real local integrations (not mock data):
+
+- **File explorer** — real filesystem tree via Electron IPC (`fs:readDir`,
+  create/rename/delete)
+- **Monaco editor tabs** — open/save real files (`Ctrl+S`)
+- **Source control** — live `git status`/stage/commit/push/pull via
+  `simple-git`
+- **Integrated terminal** — `node-pty` shells with xterm.js rendering
+- **Command palette** — `Ctrl+P`-style fuzzy command search (Fuse.js)
+- **Persistence** — recent projects and last workspace in a JSON store under
+  `app.getPath("userData")`
+
+```bash
+cd desktop
+npm install
+npm run dev      # Vite dev server + Electron
+npm run build    # renderer (tsc + vite) + main/preload (tsc)
+npm run dist     # electron-builder packaging
+```
+
 ## License
 
 MIT
+
+## Attribution
+
+This repository is a maintained derivative of
+[divyanshu-iitian/DivCodexer-An-open-source-IDE-](https://github.com/divyanshu-iitian/DivCodexer-An-open-source-IDE-)
+by Divyanshu Mishra, published under the same MIT licence. See
+[`docs/technical-audit.md`](docs/technical-audit.md) for the change list.
+Upstream declared MIT licensing (`desktop/package.json` + README) but shipped
+no `LICENSE` file; one has been added in this derivative.
